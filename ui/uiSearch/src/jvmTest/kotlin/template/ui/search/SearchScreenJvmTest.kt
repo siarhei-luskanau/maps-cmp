@@ -12,6 +12,8 @@ internal class SearchScreenJvmTest {
     fun preview() =
         runComposeUiTest {
             setContent { SearchScreenPreview() }
+            waitForIdle()
+            awaitIdle()
             onRoot().captureRoboImage()
         }
 }

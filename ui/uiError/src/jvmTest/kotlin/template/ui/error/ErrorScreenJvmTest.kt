@@ -12,6 +12,8 @@ internal class ErrorScreenJvmTest {
     fun preview() =
         runComposeUiTest {
             setContent { ErrorScreenPreview() }
+            waitForIdle()
+            awaitIdle()
             onRoot().captureRoboImage()
         }
 }

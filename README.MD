@@ -37,3 +37,4 @@ To run the application on iPhone device/simulator:
 
 ### Screenshot Testing
 Record a screenshot: `./gradlew recordRoborazzi -DIS_DATA_STUB_ENABLED=true`
+Verify a screenshot: `./gradlew verifyRoborazzi -DIS_DATA_STUB_ENABLED=true`

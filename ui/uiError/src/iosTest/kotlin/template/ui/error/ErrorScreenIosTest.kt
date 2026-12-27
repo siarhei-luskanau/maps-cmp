@@ -13,6 +13,8 @@ internal class ErrorScreenIosTest {
     fun preview() =
         runComposeUiTest {
             setContent { ErrorScreenPreview() }
+            waitForIdle()
+            awaitIdle()
             onRoot().captureRoboImage(this, filePath = "template.ui.error.ErrorScreenIosTest.preview.png")
         }
 }

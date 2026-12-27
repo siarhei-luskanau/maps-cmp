@@ -13,6 +13,8 @@ internal class MapRouteScreenIosTest {
     fun preview() =
         runComposeUiTest {
             setContent { MapRouteScreenPreview() }
+            waitForIdle()
+            awaitIdle()
             onRoot().captureRoboImage(this, filePath = "template.ui.map.route.MapRouteScreenIosTest.preview.png")
         }
 }

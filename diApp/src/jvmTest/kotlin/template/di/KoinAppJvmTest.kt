@@ -11,9 +11,9 @@ internal class KoinAppJvmTest {
     @Test
     fun preview() =
         runComposeUiTest {
-            setContent {
-                KoinApp()
-            }
+            setContent { KoinAppPreview() }
+            waitForIdle()
+            awaitIdle()
             onRoot().captureRoboImage()
         }
 }

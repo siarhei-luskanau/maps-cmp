@@ -13,6 +13,8 @@ internal class SearchScreenIosTest {
     fun preview() =
         runComposeUiTest {
             setContent { SearchScreenPreview() }
+            waitForIdle()
+            awaitIdle()
             onRoot().captureRoboImage(this, filePath = "template.ui.search.SearchScreenIosTest.preview.png")
         }
 }
