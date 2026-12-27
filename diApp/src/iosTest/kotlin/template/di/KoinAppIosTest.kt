@@ -12,9 +12,9 @@ internal class KoinAppIosTest {
     @Test
     fun preview() =
         runComposeUiTest {
-            setContent {
-                KoinApp()
-            }
+            setContent { KoinAppPreview() }
+            waitForIdle()
+            awaitIdle()
             onRoot().captureRoboImage(this, filePath = "template.di.KoinAppIosTest.preview.png")
         }
 }

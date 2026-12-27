@@ -12,6 +12,8 @@ internal class MapRouteScreenJvmTest {
     fun preview() =
         runComposeUiTest {
             setContent { MapRouteScreenPreview() }
+            waitForIdle()
+            awaitIdle()
             onRoot().captureRoboImage()
         }
 }

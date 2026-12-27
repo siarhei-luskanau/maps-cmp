@@ -2,6 +2,7 @@ package template.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -22,8 +23,8 @@ import template.ui.splash.SplashScreen
 fun NavApp() =
     AppTheme {
         val koin = getKoin()
-        val backStack = mutableStateListOf<NavKey>(AppRoutes.Splash)
-        val appNavigation = AppNavigation(backStack = backStack)
+        val backStack = remember { mutableStateListOf<NavKey>(AppRoutes.Splash) }
+        val appNavigation = remember { AppNavigation(backStack = backStack) }
         NavDisplay(
             backStack = backStack,
             onBack = { backStack.removeLastOrNull() },

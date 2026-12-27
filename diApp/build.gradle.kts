@@ -1,10 +1,11 @@
 import com.android.build.gradle.internal.cxx.configure.gradleLocalProperties
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import org.jetbrains.kotlin.gradle.plugin.mpp.Framework
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
 plugins {
     id("composeMultiplatformConvention")
-    alias(libs.plugins.roborazzi)
+    id("roborazziConvention")
 }
 
 kotlin {
@@ -45,25 +46,11 @@ kotlin {
             }
         }
 
-        jvmTest.dependencies {
-            implementation(libs.roborazzi.compose.desktop)
-        }
-
-        androidHostTest.dependencies {
-            implementation(libs.robolectric)
-            implementation(libs.roborazzi)
-            implementation(libs.roborazzi.compose)
-        }
-
         iosMain.dependencies {
             api(projects.core.coreHereSdk)
-        }
-
-        iosTest.dependencies {
-            implementation(libs.roborazzi.compose.ios)
         }
     }
 }
 
-// Directory for reference images
-roborazzi.outputDir.set(file("src/screenshots"))
+@OptIn(ExperimentalRoborazziApi::class)
+roborazzi.generateComposePreviewRobolectricTests.packages = listOf("template.di")
