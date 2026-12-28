@@ -42,8 +42,42 @@ jobs:
 
 
 
+  Build:
+    name: ${{ matrix.name }} (${{ matrix.maps-provider }})
+    needs: Lint
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [ Android, Desktop, iOS ]
+        maps-provider: [ HERE, GOOGLE ]
+        include:
+          - name: Android
+            os: ubuntu-latest
+            gradle-tasks: "assembleDebug assembleRelease"
+          - name: Desktop
+            os: ubuntu-latest
+            gradle-tasks: ":app:desktopApp:jar"
+          - name: iOS
+            os: macos-26
+            gradle-tasks: "ciIos"
+    steps:
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - run: ./gradlew ${{ matrix.gradle-tasks }} -DMAPS_PROVIDER=${{ matrix.maps-provider }} --stacktrace
+
+
+
   Tests:
-    needs: [ Android, Desktop, iOS ]
+    needs: Build
     runs-on: ${{ matrix.os }}
     continue-on-error: ${{ matrix.experimental }}
     strategy:
@@ -57,6 +91,10 @@ jobs:
         experimental: [ false ]
         emulator: [ false ]
         include:
+          - gradle-tasks: ":diApp:jvmTest -DMAPS_PROVIDER=GOOGLE"
+            os: ubuntu-latest
+            experimental: false
+            emulator: false
           - gradle-tasks: "managedVirtualDeviceDebugAndroidTest -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect"
             os: ubuntu-latest
             experimental: false
@@ -104,7 +142,7 @@ jobs:
 
 
   VerifyScreenshotMatrixSetup:
-    needs: [ Android, Desktop, iOS ]
+    needs: Build
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
@@ -160,57 +198,3 @@ jobs:
           path: |
             **/build/outputs/roborazzi/
           retention-days: 7
-
-
-
-  Android:
-    needs: Lint
-    runs-on: ubuntu-latest
-    steps:
-
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: ${{ env.JAVA_DISTRIBUTION }}
-          java-version: ${{ env.JAVA_VERSION }}
-
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-
-      - run: ./gradlew assembleDebug assembleRelease --stacktrace
-
-
-
-  Desktop:
-    needs: Lint
-    runs-on: ubuntu-latest
-    steps:
-
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: ${{ env.JAVA_DISTRIBUTION }}
-          java-version: ${{ env.JAVA_VERSION }}
-
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-
-      - run: ./gradlew :app:desktopApp:jar --stacktrace
-
-
-
-  iOS:
-    needs: Lint
-    runs-on: macos-26
-    steps:
-
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: ${{ env.JAVA_DISTRIBUTION }}
-          java-version: ${{ env.JAVA_VERSION }}
-
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-
-      - run: ./gradlew ciIos --stacktrace

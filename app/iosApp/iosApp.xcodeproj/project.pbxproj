@@ -13,6 +13,8 @@
 		B2C3D4E5F607080910111201 /* HereBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F607080910111200 /* HereBridge.swift */; };
 		B2C3D4E5F607080910111211 /* heresdk.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F607080910111210 /* heresdk.xcframework */; };
 		B2C3D4E5F607080910111212 /* heresdk.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F607080910111210 /* heresdk.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		C3D4E5F60708091011120301 /* GoogleBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3D4E5F60708091011120300 /* GoogleBridge.swift */; };
+		C3D4E5F60708091011120312 /* GoogleMaps in Frameworks */ = {isa = PBXBuildFile; productRef = C3D4E5F60708091011120311 /* GoogleMaps */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -22,6 +24,7 @@
 		A93A954129CC810D00F8E227 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		B2C3D4E5F607080910111200 /* HereBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HereBridge.swift; sourceTree = "<group>"; };
 		B2C3D4E5F607080910111210 /* heresdk.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = heresdk.xcframework; path = "../../libs/heresdk-explore-ios/heresdk.xcframework"; sourceTree = SOURCE_ROOT; };
+		C3D4E5F60708091011120300 /* GoogleBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleBridge.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -44,6 +47,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B2C3D4E5F607080910111211 /* heresdk.xcframework in Frameworks */,
+				C3D4E5F60708091011120312 /* GoogleMaps in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -71,6 +75,7 @@
 			isa = PBXGroup;
 			children = (
 				A93A953A29CC810C00F8E227 /* iosApp.swift */,
+				C3D4E5F60708091011120300 /* GoogleBridge.swift */,
 				B2C3D4E5F607080910111200 /* HereBridge.swift */,
 				A93A953E29CC810D00F8E227 /* Assets.xcassets */,
 				A93A954029CC810D00F8E227 /* Preview Content */,
@@ -112,6 +117,9 @@
 			dependencies = (
 			);
 			name = iosApp;
+			packageProductDependencies = (
+				C3D4E5F60708091011120311 /* GoogleMaps */,
+			);
 			productName = iosApp;
 			productReference = A93A953729CC810C00F8E227 /* compose-multiplatform-template.app */;
 			productType = "com.apple.product-type.application";
@@ -139,6 +147,9 @@
 				Base,
 			);
 			mainGroup = A93A952E29CC810C00F8E227;
+			packageReferences = (
+				C3D4E5F60708091011120310 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */,
+			);
 			productRefGroup = A93A953829CC810C00F8E227 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -176,7 +187,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/../..\"\n./gradlew :diApp:embedAndSignAppleFrameworkForXcode";
+			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/../..\"\n./gradlew :diApp:embedAndSignAppleFrameworkForXcode ${MAPS_PROVIDER:+-DMAPS_PROVIDER=$MAPS_PROVIDER}";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -186,6 +197,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A93A953B29CC810C00F8E227 /* iosApp.swift in Sources */,
+				C3D4E5F60708091011120301 /* GoogleBridge.swift in Sources */,
 				B2C3D4E5F607080910111201 /* HereBridge.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -388,6 +400,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C3D4E5F60708091011120310 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googlemaps/ios-maps-sdk";
+			requirement = {
+				kind = exactVersion;
+				version = 11.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C3D4E5F60708091011120311 /* GoogleMaps */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C3D4E5F60708091011120310 /* XCRemoteSwiftPackageReference "ios-maps-sdk" */;
+			productName = GoogleMaps;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A93A952F29CC810C00F8E227 /* Project object */;
 }

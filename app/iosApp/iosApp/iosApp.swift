@@ -1,17 +1,31 @@
 import SwiftUI
 import ComposeApp
+import GoogleMaps
 import heresdk
 
 @main
 struct ComposeApp: App {
     init() {
-        initHereSdk()
+        if MapsProviderConfig.shared.IS_GOOGLE_MAPS {
+            initGoogleMaps()
+        } else {
+            initHereSdk()
+        }
     }
 
     var body: some Scene {
         WindowGroup {
             ContentView().ignoresSafeArea(.all)
         }
+    }
+
+    private func initGoogleMaps() {
+        let apiKey = GoogleBuildConfig.shared.GOOGLE_MAPS_API_KEY
+        guard !apiKey.isEmpty, GMSServices.provideAPIKey(apiKey) else {
+            print("Google Maps SDK initialization failed: invalid or missing API key")
+            return
+        }
+        GoogleSdkBridgeHolder.shared.mapsViewBridge = GoogleMapsViewBridgeImpl()
     }
 
     private func initHereSdk() {

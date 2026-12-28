@@ -7,6 +7,9 @@
         android:icon="@android:drawable/ic_menu_compass"
         android:label="CMP template"
         android:theme="@android:style/Theme.Material.NoActionBar">
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${googleMapsApiKey}" />
         <activity
             android:name="template.compose.multiplatform.AppActivity"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"

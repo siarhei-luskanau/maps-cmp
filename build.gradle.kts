@@ -1,3 +1,4 @@
+import com.android.build.gradle.internal.cxx.configure.gradleLocalProperties
 import groovy.json.JsonSlurper
 import org.apache.tools.ant.taskdefs.condition.Os
 import java.io.ByteArrayOutputStream
@@ -61,6 +62,7 @@ tasks.register("ciRecordScreenshotJobsMatrixSetup") {
 
 tasks.register("ciIos") {
     val injected = project.objects.newInstance<Injected>()
+    val mapsProviderName = mapsProvider { gradleLocalProperties(rootDir, providers) }.name
     doLast {
         if (Os.isFamily(Os.FAMILY_MAC)) {
             // injected.runExec(listOf("brew", "install", "kdoctor"))
@@ -110,6 +112,7 @@ tasks.register("ciIos") {
                     "SYMROOT=$rootDirPath/build/ios",
                     "-destination",
                     "id=${device?.get("udid")}",
+                    "MAPS_PROVIDER=$mapsProviderName",
                     "-allowProvisioningDeviceRegistration",
                     "-allowProvisioningUpdates",
                 ),

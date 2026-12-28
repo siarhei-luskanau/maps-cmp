@@ -5,10 +5,27 @@
 | :---: | :---: |
 | [android.mp4](android.mp4) | [ios.mp4](ios.mp4) |
 
+### Choose a maps provider
+Supported values of `MAPS_PROVIDER` are `HERE` (default) and `GOOGLE`.
+Every property below can be set in `local.properties` or passed as a `-D` Gradle argument; `-D` takes precedence.
+- `local.properties`: `MAPS_PROVIDER=GOOGLE`
+- command line: `./gradlew :app:androidApp:assembleDebug -DMAPS_PROVIDER=GOOGLE`
+
+`./gradlew ciIos` forwards `MAPS_PROVIDER` to the Xcode build, but not the keys: for iOS set them in `local.properties`.
+When building from Xcode, set `MAPS_PROVIDER` in `local.properties` too.
+
 ### Set your HERE SDK credentials
-Add the following lines to `local.properties` file:
-`hereAccessKeyID=...
-hereAccessKeySecret=...`
+```properties
+hereAccessKeyID=...
+hereAccessKeySecret=...
+```
+
+### Set your Google Maps API key
+```properties
+googleMapsApiKey=...
+```
+Enable these APIs for the key: Maps SDK for Android, Maps SDK for iOS, Places API (New), Routes API.
+Address search and routing are REST calls that do not send app identifiers, so a key restricted to an Android or iOS app will not work for them.
 
 ### Android
 To run the application on android device/emulator:
